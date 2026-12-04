@@ -20,8 +20,8 @@ finished:
 synopsis: ""
 my_notes: ""
 banner: https://i.pinimg.com/1200x/1f/a6/ff/1fa6ff71a48cb2c49c71175163e71f10.jpg
-en_published: 2
-statuspub: ongoing
+en_published: 3
+statuspub: complete
 ---
 
 ```dataviewjs
