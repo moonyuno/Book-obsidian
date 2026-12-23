@@ -49,7 +49,7 @@ if (quotes.length === 0) {
 ```dataviewjs
 // stats block — counts all danmei novels by status and computes avg rating
 const folder = "Novels";
-const pages  = dv.pages(`"${folder}"`);
+const pages  = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md");
 const total    = pages.length;
 const reading  = pages.where(p => p.status === "Reading").length;
 const finished = pages.where(p => p.status === "Finished").length;
@@ -168,7 +168,7 @@ function calcProgressRatio(p) {
   return v && v.totalVols > 0 ? v.readVols / v.totalVols : 0;
 }
 
-let pages = dv.pages(`"${folder}"`).where(p => p.status === "Reading");
+let pages = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md").where(p => p.status === "Reading");
 if (filterAuthor) pages = pages.where(p => (p.author || "").toLowerCase().includes(filterAuthor));
 if (filterYear !== "All") pages = pages.where(p => String(p.published) === String(filterYear));
 
@@ -256,7 +256,7 @@ function makeCard(p, grid) {
 }
 
 // filter then sort — using .array() + .filter() here because I kept getting weird dv errors with chained .where()
-let allOnHold = dv.pages(`"${folder}"`).array().filter(p => p.status === 'On Hold');
+let allOnHold = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md").array().filter(p => p.status === 'On Hold');
 if (filterAuthor) allOnHold = allOnHold.filter(p => (p.author || '').toLowerCase().includes(filterAuthor));
 if (filterYear !== 'All') allOnHold = allOnHold.filter(p => String(p.published) === String(filterYear));
 
@@ -328,7 +328,7 @@ function renderNovel(p, grid) {
   }
 }
 
-let pages = dv.pages(`"${folder}"`).where(p => p.status === "Unread" || !p.status);
+let pages = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md").where(p => p.status === "Unread" || !p.status);
 if (filterAuthor) pages = pages.where(p => (p.author || "").toLowerCase().includes(filterAuthor));
 if (filterYear !== "All") pages = pages.where(p => String(p.published) === String(filterYear));
 if (sortBy === "Title")       pages = pages.sort(p => stripTemplaterJunk(p.title) || p.file.name);
@@ -358,7 +358,7 @@ let filterYear = cur.filter_year || "All";
 const stripTemplaterJunk = s => s ? String(s).replace(/\{\{|\}\}/g, "").trim() : "";
 
 // inline the card rendering this time, no separate function needed
-let pages = dv.pages(`"${folder}"`).where(p => p.status === "Finished");
+let pages = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md").where(p => p.status === "Finished");
 if (filterAuthor) pages = pages.where(p => (p.author || "").toLowerCase().includes(filterAuthor));
 if (filterYear !== "All") pages = pages.where(p => String(p.published) === String(filterYear));
 
@@ -478,7 +478,7 @@ function makeCard(p, grid) {
 }
 
 // filter using .array() here — chaining .where() on dropped was giving me trouble once
-let droppedList = dv.pages(`"${folder}"`).array().filter(p => p.status === 'Dropped');
+let droppedList = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md").array().filter(p => p.status === 'Dropped');
 if (filterAuthor) droppedList = droppedList.filter(p => (p.author || '').toLowerCase().includes(filterAuthor));
 if (filterYear !== 'All') droppedList = droppedList.filter(p => String(p.published) === String(filterYear));
 
@@ -503,7 +503,7 @@ else {
 const folder = "Novels";
 const stripTemplaterJunk = s => s ? String(s).replace(/\{\{|\}\}/g, "").trim() : "";
 
-const unread = dv.pages(`"${folder}"`).array().filter(p => p.status === "Unread" || !p.status);
+const unread = dv.pages(`"${folder}"`).where(p => p.file.path !== "Novels/Danmei-Dashboard.md").array().filter(p => p.status === "Unread" || !p.status);
 
 if (!unread.length) { dv.paragraph(""); }
 else {
