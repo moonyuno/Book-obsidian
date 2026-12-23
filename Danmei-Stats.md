@@ -1,7 +1,7 @@
 
 ```dataviewjs
 const folder = "Novels";
-const all = dv.pages('"' + folder + '"').array();
+const all = dv.pages('"' + folder + '"').where(p => p.file.path !== "Novels/Danmei-Dashboard.md").array();
 // Charts use only novels you've engaged with (not unread)
 const active = all.filter(p => ["Finished","Reading","On Hold"].includes(p.status));
 
