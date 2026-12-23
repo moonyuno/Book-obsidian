@@ -88,7 +88,7 @@ dv.container.createEl("div", { cls: "dash-stats" }).innerHTML = `
 
 ---
 
-**Sort by:** `INPUT[inlineSelect(option(Title), option(Author), option(Rating), option(Date Added), option(Progress), option(Volumes)):sort_novels]` &nbsp;&nbsp; **Author:** `INPUT[text(placeholder(author...)):filter_author]` &nbsp;&nbsp; **Year:** `INPUT[inlineSelect(option(All), option(2021), option(2022), option(2023), option(2024), option(2025), option(2026)):filter_year]`
+**Sort by:** `INPUT[inlineSelect(option(Title), option(Author), option(Rating), option(Date Added), option(Progress), option(Volumes)):sort_novels]`    **Author:** `INPUT[text(placeholder(author...)):filter_author]`    **Year:** `INPUT[inlineSelect(option(All), option(2021), option(2022), option(2023), option(2024), option(2025), option(2026)):filter_year]`
 
 ---
 
